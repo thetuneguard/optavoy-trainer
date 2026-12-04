@@ -309,19 +309,16 @@ window.GATE=(()=>{
     loading(){show('<div class="g-big">⏳</div><h2>Yüklənir…</h2><p>Bağlantı qurulur.</p>',true)},
     error(msg){show('<div class="g-big">⚠️</div><h2>Bağlantı alınmadı</h2><p id="gMsg"></p><button class="g-btn" onclick="location.reload()">Yenilə</button>');document.getElementById('gMsg').textContent=msg||'İnterneti yoxlayın və səhifəni yeniləyin.'},
     register(onSubmit){
-      show('<h2>Məşqə qeydiyyat</h2><p>Adınızı və telefonunuzu yazın. Admin təsdiq edəndən sonra məşq açılacaq.</p>'+
-        '<form id="gForm" novalidate><label for="gName">Ad, soyad</label><input id="gName" autocomplete="name" maxlength="40" required>'+
-        '<label for="gPhone">Telefon</label><input id="gPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+994 50 123 45 67" maxlength="20" required>'+
+      show('<h2>Məşqə qeydiyyat</h2><p>Nikini yaz, admin təsdiq edəndən sonra məşq açılacaq.</p>'+
+        '<form id="gForm" novalidate><label for="gName">Напиши свой ник ;)</label><input id="gName" autocomplete="nickname" autocapitalize="off" spellcheck="false" maxlength="40" required>'+
         '<div class="g-err" id="gErr" role="alert"></div><button class="g-btn" id="gBtn">Sorğu göndər</button></form>'+NOTE);
       document.getElementById('gForm').addEventListener('submit',async e=>{
         e.preventDefault();
         const name=document.getElementById('gName').value.trim().replace(/\s+/g,' ');
-        const phone=document.getElementById('gPhone').value.replace(/[^\d+]/g,'');
         const err=document.getElementById('gErr'), btn=document.getElementById('gBtn');
-        if(name.length<2){err.textContent='Adınızı yazın.';return}
-        if(phone.replace(/\D/g,'').length<7){err.textContent='Telefon nömrəsini düzgün yazın.';return}
+        if(name.length<2){err.textContent='Nik ən azı 2 simvol olmalıdır.';return}
         err.textContent='';btn.disabled=true;btn.textContent='Göndərilir…';
-        try{await onSubmit(name,phone)}catch(x){err.textContent='Göndərilmədi. Yenidən cəhd edin.';btn.disabled=false;btn.textContent='Sorğu göndər'}
+        try{await onSubmit(name)}catch(x){err.textContent='Göndərilmədi. Yenidən cəhd edin.';btn.disabled=false;btn.textContent='Sorğu göndər'}
       });
     },
     pending(name){show('<div class="g-big">🕓</div><h2>Sorğu göndərildi</h2><p><b id="gN"></b>, admin təsdiq edən kimi məşq bu səhifədə avtomatik açılacaq. Səhifəni bağlamayın və ya sonra yenidən açın.</p>'+NOTE);document.getElementById('gN').textContent=name},
@@ -438,7 +435,7 @@ onAuthStateChanged(auth,u=>{
   M.uid=u.uid;
   if(unUser)unUser();
   unUser=onSnapshot(doc(db,'users',u.uid),s=>{
-    if(!s.exists()){GATE.register((name,phone)=>setDoc(doc(db,'users',u.uid),{name,phone,status:'pending',createdAt:serverTimestamp()}));return}
+    if(!s.exists()){GATE.register(name=>setDoc(doc(db,'users',u.uid),{name,status:'pending',createdAt:serverTimestamp()}));return}
     const d=s.data();M.name=String(d.name||'');
     window.dispatchEvent(new CustomEvent('mtr-user',{detail:M.name}));
     if(d.status==='approved'){GATE.open();watchRuns()}
