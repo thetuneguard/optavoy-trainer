@@ -137,7 +137,7 @@ onAuthStateChanged(auth,u=>{
   if(!u||u.isAnonymous){$('app').classList.add('hide');$('login').classList.remove('hide');return}
   $('login').classList.add('hide');$('app').classList.remove('hide');$('who').textContent=u.email||'';
   const denied=x=>{$('reqList').innerHTML='<div class="card empty">Нет доступа ('+esc(x.code)+'). Проверьте, что UID этого аккаунта вписан в правила Firestore вместо ADMIN_UID_HERE.<br><br>Ваш UID: <b>'+esc(u.uid)+'</b></div>'};
-  unU=onSnapshot(collection(db,'users'),s=>{users={};s.forEach(d=>{const x=d.data();users[d.id]={id:d.id,name:String(x.name||''),phone:String(x.phone||''),status:String(x.status||'pending'),at:x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null}});render()},denied);
+  unU=onSnapshot(collection(db,'users'),s=>{users={};s.forEach(d=>{const x=d.data();users[d.id]={id:d.id,name:String(x.name||''),status:String(x.status||'pending'),at:x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null}});render()},denied);
   unR=onSnapshot(query(collection(db,'runs'),orderBy('at','desc'),limit(3000)),s=>{runs=s.docs.map(d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,uid:String(x.uid||''),name:String(x.name||''),total:+x.total||0,laps:Array.isArray(x.laps)?x.laps.map(Number):[],errors:+x.errors||0,project:String(x.project||''),at:x.at&&x.at.toDate?x.at.toDate():null}});render()},()=>{});
 });
 
@@ -171,7 +171,7 @@ function render(){
   $('kB').textContent=runs.length?fmt(Math.min(...runs.map(r=>r.total))):'—';
   $('bReq').textContent=pend.length||'';
 
-  $('reqList').innerHTML=pend.length?pend.map(u=>'<div class="card req"><div class="who"><b>'+esc(u.name)+'</b><a href="tel:'+esc(u.phone)+'">'+esc(u.phone)+'</a><br><span>Заявка: '+dt(u.at)+'</span></div><div class="btns"><button class="pri" data-a="ok" data-id="'+esc(u.id)+'">Одобрить</button><button class="bad" data-a="no" data-id="'+esc(u.id)+'">Отклонить</button></div></div>').join('')
+  $('reqList').innerHTML=pend.length?pend.map(u=>'<div class="card req"><div class="who"><b>'+esc(u.name)+'</b><span>Заявка: '+dt(u.at)+'</span></div><div class="btns"><button class="pri" data-a="ok" data-id="'+esc(u.id)+'">Одобрить</button><button class="bad" data-a="no" data-id="'+esc(u.id)+'">Отклонить</button></div></div>').join('')
     :'<div class="card empty">Новых заявок нет</div>';
 
   // рейтинг
@@ -196,7 +196,7 @@ function render(){
   // участники
   const cnt={};for(const r of runs)cnt[r.uid]=(cnt[r.uid]||0)+1;
   const us=all.filter(u=>u.status!=='pending').sort((a,b)=>a.name.localeCompare(b.name));
-  $('userList').innerHTML=us.length?us.map(u=>'<div class="card req"><div class="who"><b>'+esc(u.name)+' <span class="pill '+esc(u.status)+'">'+(ST[u.status]||esc(u.status))+'</span></b><a href="tel:'+esc(u.phone)+'">'+esc(u.phone)+'</a><br><span>С '+dt(u.at)+' · попыток: '+(cnt[u.id]||0)+'</span></div><div class="btns">'+(u.status==='approved'?'<button class="bad" data-a="no" data-id="'+esc(u.id)+'">Закрыть доступ</button>':'<button class="pri" data-a="ok" data-id="'+esc(u.id)+'">Допустить</button>')+'<button data-a="del" data-id="'+esc(u.id)+'">Удалить</button></div></div>').join('')
+  $('userList').innerHTML=us.length?us.map(u=>'<div class="card req"><div class="who"><b>'+esc(u.name)+' <span class="pill '+esc(u.status)+'">'+(ST[u.status]||esc(u.status))+'</span></b><span>С '+dt(u.at)+' · попыток: '+(cnt[u.id]||0)+'</span></div><div class="btns">'+(u.status==='approved'?'<button class="bad" data-a="no" data-id="'+esc(u.id)+'">Закрыть доступ</button>':'<button class="pri" data-a="ok" data-id="'+esc(u.id)+'">Допустить</button>')+'<button data-a="del" data-id="'+esc(u.id)+'">Удалить</button></div></div>').join('')
     :'<div class="card empty">Пока никого</div>';
 }
 }
