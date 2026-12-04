@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Админка тренажёра</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1d2129;--muted:#6b7280;--line:#e5e7eb;--green:#1f9d6b;--green-d:#178457;--err:#d93a3a;--amber:#b7791f;--chip:#eef2f5}
+@media (prefers-color-scheme:dark){:root{--bg:#14171b;--card:#1d2127;--text:#eceff3;--muted:#98a1ad;--line:#2d333b;--chip:#2a3038}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+button,select,input{font:inherit}
+button{cursor:pointer;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 12px;min-height:40px}
+button.pri{background:var(--green);border-color:var(--green);color:#fff}
+button.bad{color:var(--err)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:22px;margin:0;flex:1}
+header small{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+#login{max-width:380px;margin:12vh auto 0;border-left:6px solid var(--green)}
+#login h1{margin:0 0 14px;font-size:22px}
+#login label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+#login input{width:100%;padding:12px;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:3px}
+#login button{width:100%;margin-top:16px}
+.err{color:var(--err);font-size:13px;min-height:18px;margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{font-size:22px;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{flex:none;white-space:nowrap}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--err);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.badge:empty{display:none}
+.list{display:grid;gap:10px}
+.req{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.req .who{flex:1}
+.req .who b{display:block;font-size:16px}
+.req .who span{color:var(--muted);font-size:13px}
+.req a{color:var(--green);font-variant-numeric:tabular-nums}
+.req .btns{display:flex;gap:6px}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--chip);color:var(--muted)}
+.pill.approved{color:var(--green)}.pill.blocked{color:var(--err)}.pill.pending{color:var(--amber)}
+.empty{color:var(--muted);text-align:center;padding:28px 10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:var(--muted)}
+td.n,th.n{text-align:right}
+td.nm{white-space:normal;font-weight:600}
+.up{color:var(--green)}.dn{color:var(--err)}
+.x{border:0;background:none;color:var(--muted);min-height:0;padding:2px 6px}
+.filter{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.filter select{padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--text);min-height:40px}
+.filter small{color:var(--muted)}
+.hide{display:none!important}
+@media(max-width:640px){
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack thead{display:none}
+  table.stack tr{padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.stack td{border:0;padding:3px 0;white-space:normal;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;text-align:left}
+  table.stack td::before{content:attr(data-l);color:var(--muted);font-size:12px;line-height:1.3;padding-top:2px}
+  table.stack td.n{text-align:left}
+  table.stack td.empty{display:block}
+  table.stack td>*{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <form class="card" id="login">
+    <h1>Админка тренажёра</h1>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" required>
+    <button class="pri" id="lb">Войти</button>
+    <div class="err" id="le" role="alert"></div>
+  </form>
+
+  <main id="app" class="hide">
+    <header><h1>Тренажёр optavoy · админка</h1><small id="who"></small><button id="out">Выйти</button></header>
+    <div class="kpi">
+      <div><small>Участников</small><b id="kU">0</b></div>
+      <div><small>Попыток всего</small><b id="kR">0</b></div>
+      <div><small>Попыток сегодня</small><b id="kT">0</b></div>
+      <div><small>Лучшее время</small><b id="kB">—</b></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button data-t="req" class="on">Заявки<span class="badge" id="bReq"></span></button>
+      <button data-t="top">Рейтинг</button>
+      <button data-t="runs">Попытки</button>
+      <button data-t="users">Участники</button>
+    </div>
+    <section id="v-req"><div class="list" id="reqList"></div></section>
+    <section id="v-top" class="hide"><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Имя</th><th class="n">Лучшее</th><th class="n">Попыток</th><th class="n">Среднее (посл. 5)</th><th class="n">Тренд</th><th class="n">Ошибок / попытку</th><th>Последняя</th></tr></thead><tbody id="topBody"></tbody></table></div>
+      <p class="filter"><small>Тренд: среднее 3 последних попыток против 3 первых. Зелёный — стал быстрее.</small></p></section>
+    <section id="v-runs" class="hide">
+      <div class="filter"><select id="fUser" aria-label="Фильтр по участнику"><option value="">Все участники</option></select><small id="fCnt"></small></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Дата</th><th>Имя</th><th class="n">Время</th><th class="n">1. Проект</th><th class="n">2. Оплата</th><th class="n">3. Способ</th><th class="n">4. Адрес</th><th class="n">Ошибки</th><th>Проект</th><th></th></tr></thead><tbody id="runBody"></tbody></table></div>
+    </section>
+    <section id="v-users" class="hide"><div class="list" id="userList"></div></section>
+  </main>
+</div>
+
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import { getFirestore, collection, doc, onSnapshot, query, orderBy, limit, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+{
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=ms=>{if(!(ms>=0))return '—';const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,c=Math.floor(ms/10)%100;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(c).padStart(2,'0')};
+const dt=d=>d?d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+const ST={pending:'ждёт',approved:'допущен',blocked:'отклонён'};
+let users={}, runs=[], tab='req', unU=null, unR=null;
+
+/* ---- вход ---- */
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();$('le').textContent='';$('lb').disabled=true;
+  try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}
+  catch(x){$('le').textContent=x.code==='auth/invalid-credential'?'Неверный email или пароль.':'Не удалось войти ('+(x.code||'ошибка')+').'}
+  $('lb').disabled=false;
+});
+$('out').onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,u=>{
+  if(unU){unU();unU=null} if(unR){unR();unR=null}
+  if(!u||u.isAnonymous){$('app').classList.add('hide');$('login').classList.remove('hide');return}
+  $('login').classList.add('hide');$('app').classList.remove('hide');$('who').textContent=u.email||'';
+  const denied=x=>{$('reqList').innerHTML='<div class="card empty">Нет доступа ('+esc(x.code)+'). Проверьте, что UID этого аккаунта вписан в правила Firestore вместо ADMIN_UID_HERE.<br><br>Ваш UID: <b>'+esc(u.uid)+'</b></div>'};
+  unU=onSnapshot(collection(db,'users'),s=>{users={};s.forEach(d=>{const x=d.data();users[d.id]={id:d.id,name:String(x.name||''),phone:String(x.phone||''),status:String(x.status||'pending'),at:x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null}});render()},denied);
+  unR=onSnapshot(query(collection(db,'runs'),orderBy('at','desc'),limit(3000)),s=>{runs=s.docs.map(d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,uid:String(x.uid||''),name:String(x.name||''),total:+x.total||0,laps:Array.isArray(x.laps)?x.laps.map(Number):[],errors:+x.errors||0,project:String(x.project||''),at:x.at&&x.at.toDate?x.at.toDate():null}});render()},()=>{});
+});
+
+/* ---- вкладки ---- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['req','top','runs','users'].forEach(t=>$('v-'+t).classList.toggle('hide',t!==tab));
+});
+$('fUser').onchange=render;
+
+/* ---- действия ---- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const id=b.dataset.id, a=b.dataset.a;
+  try{
+    if(a==='ok')await updateDoc(doc(db,'users',id),{status:'approved'});
+    if(a==='no')await updateDoc(doc(db,'users',id),{status:'blocked'});
+    if(a==='del'&&confirm('Удалить участника? Его попытки останутся в статистике, а сам он сможет подать заявку заново.'))await deleteDoc(doc(db,'users',id));
+    if(a==='delrun'&&confirm('Удалить эту попытку из статистики? Отменить нельзя.'))await deleteDoc(doc(db,'runs',id));
+  }catch(x){alert('Не получилось: '+(x.code||x.message))}
+});
+
+/* ---- отрисовка ---- */
+const nameOf=uid=>(users[uid]&&users[uid].name)||'';
+function render(){
+  const all=Object.values(users), pend=all.filter(u=>u.status==='pending').sort((a,b)=>(b.at||0)-(a.at||0));
+  const today=new Date().toDateString();
+  $('kU').textContent=all.filter(u=>u.status==='approved').length;
+  $('kR').textContent=runs.length;
+  $('kT').textContent=runs.filter(r=>r.at&&r.at.toDateString()===today).length;
+  $('kB').textContent=runs.length?fmt(Math.min(...runs.map(r=>r.total))):'—';
+  $('bReq').textContent=pend.length||'';
+
+  $('reqList').innerHTML=pend.length?pend.map(u=>'<div class="card req"><div class="who"><b>'+esc(u.name)+'</b><a href="tel:'+esc(u.phone)+'">'+esc(u.phone)+'</a><br><span>Заявка: '+dt(u.at)+'</span></div><div class="btns"><button class="pri" data-a="ok" data-id="'+esc(u.id)+'">Одобрить</button><button class="bad" data-a="no" data-id="'+esc(u.id)+'">Отклонить</button></div></div>').join('')
+    :'<div class="card empty">Новых заявок нет</div>';
+
+  // рейтинг
+  const by={};for(const r of runs)(by[r.uid]=by[r.uid]||[]).push(r);
+  const rows=Object.entries(by).map(([uid,a])=>{
+    const chron=[...a].sort((x,y)=>(x.at||0)-(y.at||0)), t=chron.map(r=>r.total);
+    let trend=NaN;if(t.length>=4){const f=avg(t.slice(0,3)),l=avg(t.slice(-3));trend=(l-f)/f*100}
+    return {uid,name:nameOf(uid)||a[0].name,best:Math.min(...t),n:t.length,last5:avg(t.slice(-5)),trend,err:avg(a.map(r=>r.errors)),last:chron[chron.length-1].at};
+  }).sort((a,b)=>a.best-b.best);
+  $('topBody').innerHTML=rows.length?rows.map((r,i)=>'<tr><td data-l="#">'+(i+1)+'</td><td class="nm" data-l="Имя">'+esc(r.name)+'</td><td class="n" data-l="Лучшее"><b>'+fmt(r.best)+'</b></td><td class="n" data-l="Попыток">'+r.n+'</td><td class="n" data-l="Среднее (посл. 5)">'+fmt(r.last5)+'</td><td class="n" data-l="Тренд">'+(isNaN(r.trend)?'<span class="pill">мало попыток</span>':'<span class="'+(r.trend<=0?'up':'dn')+'">'+(r.trend<=0?'↓ быстрее на ':'↑ медленнее на ')+Math.abs(r.trend).toFixed(0)+'%</span>')+'</td><td class="n" data-l="Ошибок / попытку">'+r.err.toFixed(1)+'</td><td data-l="Последняя">'+dt(r.last)+'</td></tr>').join('')
+    :'<tr><td colspan="8" class="empty">Попыток пока нет</td></tr>';
+
+  // попытки
+  const sel=$('fUser'), cur=sel.value, ids=[...new Set(runs.map(r=>r.uid))];
+  sel.innerHTML='<option value="">Все участники</option>'+ids.map(id=>'<option value="'+esc(id)+'">'+esc(nameOf(id)||runs.find(r=>r.uid===id).name)+'</option>').join('');
+  sel.value=ids.includes(cur)?cur:'';
+  const list=runs.filter(r=>!sel.value||r.uid===sel.value);
+  $('fCnt').textContent=list.length+' попыток';
+  $('runBody').innerHTML=list.length?list.slice(0,500).map(r=>'<tr><td data-l="Дата">'+dt(r.at)+'</td><td class="nm" data-l="Имя">'+esc(nameOf(r.uid)||r.name)+'</td><td class="n" data-l="Время"><b>'+fmt(r.total)+'</b></td>'+[0,1,2,3].map((i,k)=>'<td class="n" data-l="'+['1. Проект','2. Оплата','3. Способ','4. Адрес'][k]+'">'+fmt(r.laps[i])+'</td>').join('')+'<td class="n" data-l="Ошибки">'+r.errors+'</td><td data-l="Проект">'+esc(r.project)+'</td><td><button class="x" title="Удалить попытку" aria-label="Удалить попытку" data-a="delrun" data-id="'+esc(r.id)+'">✕</button></td></tr>').join('')
+    :'<tr><td colspan="10" class="empty">Попыток пока нет</td></tr>';
+
+  // участники
+  const cnt={};for(const r of runs)cnt[r.uid]=(cnt[r.uid]||0)+1;
+  const us=all.filter(u=>u.status!=='pending').sort((a,b)=>a.name.localeCompare(b.name));
+  $('userList').innerHTML=us.length?us.map(u=>'<div class="card req"><div class="who"><b>'+esc(u.name)+' <span class="pill '+esc(u.status)+'">'+(ST[u.status]||esc(u.status))+'</span></b><a href="tel:'+esc(u.phone)+'">'+esc(u.phone)+'</a><br><span>С '+dt(u.at)+' · попыток: '+(cnt[u.id]||0)+'</span></div><div class="btns">'+(u.status==='approved'?'<button class="bad" data-a="no" data-id="'+esc(u.id)+'">Закрыть доступ</button>':'<button class="pri" data-a="ok" data-id="'+esc(u.id)+'">Допустить</button>')+'<button data-a="del" data-id="'+esc(u.id)+'">Удалить</button></div></div>').join('')
+    :'<div class="card empty">Пока никого</div>';
+}
+}
+</script>
+</body>
+</html>

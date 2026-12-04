@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Layihə seçimi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1d2129;--muted:#6b7280;--line:#e5e7eb;--green:#1f9d6b;--green-d:#178457;--key:#f3f5f7;--key-h:#e6eaee;--err:#d93a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171b;--card:#1d2127;--text:#eceff3;--muted:#98a1ad;--line:#2d333b;--key:#2a3038;--key-h:#363d47}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px}
+.card{background:var(--card);border-left:6px solid var(--green);box-shadow:0 1px 6px rgba(0,0,0,.08);padding:32px 36px}
+h1{margin:0 0 20px;font-size:28px;font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:0 0 28px}
+.row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+label.t{font-weight:600;min-width:200px}
+select{flex:1;max-width:450px;padding:12px 14px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:3px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.pay{display:none;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}.pay.on{display:block}.pay h3{margin:0 0 16px;font-size:16px;font-weight:500}.pay label{display:inline-flex;align-items:center;gap:10px;margin-right:36px;cursor:pointer}.pay input{width:20px;height:20px;accent-color:#1a73e8}
+.mth{display:none}.mth.on{display:block}.mth h3{margin:0 0 20px;font-size:22px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mc{position:relative;min-height:140px;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;font-weight:500;background:var(--card)}
+label.mc{cursor:pointer;border-bottom-color:var(--green)}
+label.mc:has(input:checked){border-color:var(--green);box-shadow:0 0 0 2px rgba(31,157,107,.2)}
+label.mc input{position:absolute;top:14px;right:14px;width:18px;height:18px;accent-color:var(--green)}
+.mc.lock{color:var(--muted);justify-content:space-between}
+.tm{align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.tm b{background:#4b5563;color:#fff;border-radius:6px;padding:8px 12px;font-size:16px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.cards{grid-template-columns:1fr}}
+.adr{display:none;grid-template-columns:300px 1fr;gap:20px}.adr.on{display:grid}
+.side{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px;align-self:start}
+.side h3{margin:0 0 6px;font-size:18px;color:#2f6fd0}
+.side label{display:block;font-size:13px;font-weight:500;margin:14px 0 6px}
+.side select{width:100%;max-width:none}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.btns button{font:inherit;font-weight:600;height:44px;border-radius:4px;cursor:pointer}
+.ya{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.ax{background:#2563eb;color:#fff;border:0}
+.empty{border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:380px;color:#2f6fd0;font-weight:500;gap:14px;padding:20px;text-align:center}
+@media (max-width:760px){.adr{grid-template-columns:1fr}}
+.res{display:grid;grid-template-columns:auto auto;gap:10px 32px;color:var(--text);text-align:left;font-weight:400}.res span{color:var(--muted)}.res b{font-weight:600}
+.foot{display:flex;justify-content:flex-end;margin-top:28px}
+.next{background:var(--green);color:#fff;border:0;padding:12px 20px;font:inherit;font-weight:500;cursor:pointer;border-radius:2px;display:inline-flex;gap:28px;align-items:center}
+.next:hover{background:var(--green-d)}
+.overlay{position:fixed;inset:0;background:rgba(15,20,25,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.overlay.on{display:flex}
+.cap{background:var(--card);width:100%;max-width:560px;max-height:95vh;overflow:auto;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.cap-top{padding:22px 24px 18px;border-bottom:1px solid var(--line)}
+.cap-top p{margin:0 0 14px;font-weight:500}
+.fields{display:flex;gap:12px}
+.f{flex:1}.f:nth-child(2){flex:2}.f:nth-child(3){flex:1.4}.f div{cursor:pointer}
+.f small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.f div{height:42px;border:1px solid var(--line);background:var(--bg);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;letter-spacing:2px}
+.f div.act{border-color:var(--green);box-shadow:0 0 0 2px rgba(31,157,107,.2)}
+.cap-body{padding:18px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cap-body h4{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--muted)}
+.grid{display:grid;gap:8px}
+.digits{grid-template-columns:repeat(3,1fr)}
+.letters{grid-template-columns:repeat(3,1fr)}
+.k{border:0;background:var(--key);color:var(--text);border-radius:6px;height:44px;font:inherit;font-size:16px;cursor:pointer}
+.k:hover{background:var(--key-h)}
+.k:active{transform:scale(.96)}
+.ctl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cap-ft{padding:0 24px 22px}
+.go{width:100%;background:var(--green);color:#fff;border:0;padding:13px;border-radius:4px;font:inherit;font-weight:500;cursor:pointer}
+.go:hover{background:var(--green-d)}
+.msg{min-height:20px;color:var(--err);font-size:13px;margin:0 0 8px}
+.ok{padding:40px 24px;text-align:center}
+.ok b{color:var(--green);font-size:20px}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+@media (max-width:560px){.card{padding:24px 18px}.cap-body{grid-template-columns:1fr}label.t{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Layihə seçimi</h1>
+    <hr>
+    <div class="row">
+      <label class="t" for="p">Layihə</label>
+      <select id="p">
+        <option value="" selected></option>
+        <option style="color:#888">Yasamal Yaşayış Kompleksi</option>
+        <option style="font-weight:700">Hövsan Yaşayış Kompleksi</option>
+        <option style="color:#888">Sumqayıt şəhərində güzəştli mənzillər</option>
+        <option style="color:#888">Gəncə Yaşayış Kompleksi</option>
+        <option style="color:#888">Yasamal Yaşayış Kompleksinin ikinci mərhələsi</option>
+        <option style="font-weight:700">Hövsan Yaşayış Kompleksinin ikinci mərhələsi</option>
+        <option style="font-weight:700">Lənkəran Yaşayış Kompleksi</option>
+        <option style="font-weight:700">Sumqayıt Yaşayış Kompleksi</option>
+        <option style="font-weight:700">Binəqədi Yaşayış Kompleksi</option>
+        <option style="font-weight:700">Şirvan Yaşayış Kompleksi</option>
+        <option style="font-weight:700">Yevlax Yaşayış Kompleksi</option>
+      </select>
+    </div>
+    <div class="pay" id="pay">
+      <h3>Ödəniş üsulu</h3>
+      <label><input type="radio" name="pm" value="own"> Öz vəsaiti hesabına</label>
+      <label><input type="radio" name="pm" value="mortgage"> İpoteka krediti hesabına</label>
+    </div>
+    <div class="mth" id="mth">
+      <h3>Mənzil seçimi üsulu</h3>
+      <div class="cards">
+        <label class="mc"><input type="radio" name="mm" id="mAddr"><span>Ünvan üzrə</span></label>
+        <div class="mc lock"><div class="tm"><span>Seçim üsulunun aktivləşməsinə qalan vaxt:</span><b class="cd">09:15</b></div><span>Xəritə üzərində</span></div>
+        <div class="mc lock"><div class="tm"><span>Seçim üsulunun aktivləşməsinə qalan vaxt:</span><b class="cd">09:15</b></div><span>Parametrlər üzrə</span></div>
+      </div>
+    </div>
+    <div class="adr" id="adr">
+      <div class="side">
+        <h3 id="pn"></h3>
+        <label for="s0">Bina nömrəsi</label><select id="s0"></select>
+        <label for="s1">Giriş nömrəsi</label><select id="s1"></select>
+        <label for="s2">Mərtəbə nömrəsi</label><select id="s2"></select>
+        <label for="s3">Mənzil nömrəsi</label><select id="s3"></select>
+        <div class="btns"><button class="ya" id="ya">Yenilə</button><button class="ax" id="ax">Axtar</button></div>
+      </div>
+      <div class="empty" id="rs">
+        <svg width="150" height="150" viewBox="0 0 100 100" fill="none" stroke="#bbb" stroke-width="1" aria-hidden="true"><path d="M50 85 25 45a25 25 0 1 1 50 0z" fill="#fff"/><circle cx="50" cy="37" r="10" fill="#eee"/></svg>
+        <span>Ünvan üzrə axtarış edin.</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot" id="foot"><button class="next" id="next">Növbəti <span>›</span></button></div>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="cap" id="cap" role="dialog" aria-modal="true" aria-labelledby="q">
+    <div class="cap-top">
+      <p id="q">Bugünkü tarixi aşağıdakı düymələr vasitəsilə daxil edin:</p>
+      <div class="fields">
+        <div class="f"><small>Gün</small><div id="f0" class="act"></div></div>
+        <div class="f"><small>Ay</small><div id="f1"></div></div>
+        <div class="f"><small>İl</small><div id="f2"></div></div>
+      </div>
+    </div>
+    <div class="cap-body">
+      <div><h4>Rəqəmlər (gün və il)</h4><div class="grid digits" id="dg"></div></div>
+      <div><h4>Hərflər (ay)</h4><div class="grid letters" id="lt"></div></div>
+      <div class="ctl">
+        <button class="k" id="bk" aria-label="Geri">←</button>
+        <button class="k" id="cl" aria-label="Təmizlə">✕</button>
+      </div>
+    </div>
+    <div class="cap-ft"><p class="msg" id="msg" role="alert"></p><button class="go" id="go">Növbəti</button></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let round=1;const lens=[2,12,4];let vals,cur;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(){
+  vals=['','',''];cur=0;$('msg').textContent='';
+  if(round===2){vals[0]=String(new Date().getDate()).padStart(2,'0');cur=1}
+  if(round===4){vals[0]=String(new Date().getDate()).padStart(2,'0');vals[1]='dekabr';cur=2}
+  if(round===3){vals[1]='dekabr';cur=0}
+  const dg=$('dg');dg.innerHTML='';
+  shuffle([0,1,2,3,4,5,6,7,8,9]).forEach((n,i)=>{
+    const b=document.createElement('button');b.className='k';b.textContent=n;
+    b.onclick=()=>press(String(n));if(i===9)b.style.gridColumn='2';dg.appendChild(b)});
+  const lt=$('lt');lt.innerHTML='';
+  shuffle('dekabr'.split('')).forEach(c=>{
+    const b=document.createElement('button');b.className='k';b.textContent=c;
+    b.onclick=()=>pressL(c);lt.appendChild(b)});
+  draw();
+}
+function draw(){[0,1,2].forEach(i=>{$('f'+i).textContent=vals[i];$('f'+i).classList.toggle('act',i===cur)})}
+function pressL(c){if(round>=3)return;cur=1;$('msg').textContent='';if(vals[1].length<12)vals[1]+=c;draw()}
+function press(d){$('msg').textContent='';if(cur===1)cur=2;
+  if(vals[cur].length<lens[cur])vals[cur]+=d;
+  if(vals[cur].length===lens[cur]&&cur<2)cur++;
+  draw();
+}
+$('bk').onclick=()=>{
+  if(!vals[cur]&&cur>(round===2?1:round===4?2:0)){cur--;if(round===3&&cur===1)cur=0}
+  vals[cur]=vals[cur].slice(0,-1);draw();
+};
+$('cl').onclick=()=>{vals=[round===2||round===4?vals[0]:'',round>=3?'dekabr':'',''];cur=round===2?1:round===4?2:0;draw()};
+[0,1,2].forEach(i=>$('f'+i).onclick=()=>{if((round===2&&i===0)||(round===3&&i===1)||(round===4&&i<2))return;cur=i;draw()});
+$('next').onclick=()=>{
+  if(!$('p').value){$('p').focus();$('p').style.borderColor='var(--err)';return}
+  $('p').style.borderColor='';
+  if(round===2&&!document.querySelector('input[name=pm]:checked')){$('pay').style.outline='2px solid var(--err)';return}
+  if(round===3&&!$('mAddr').checked){$('mth').style.outline='2px solid var(--err)';return}
+  $('pay').style.outline='';build();$('ov').classList.add('on')};
+$('go').onclick=()=>{
+  if(round===1){round=2;$('ov').classList.remove('on');document.querySelectorAll('.card>h1,.card>hr,.card>.row').forEach(e=>e.style.display='none');$('pay').style.borderTop='0';$('pay').style.marginTop='0';$('pay').style.paddingTop='0';$('pay').classList.add('on');window.scrollTo(0,0);return}
+  if(round===2){round=3;$('ov').classList.remove('on');$('pay').classList.remove('on');$('pay').style.outline='';$('mth').classList.add('on');window.scrollTo(0,0);return}
+  if(round===3){round=4;$('ov').classList.remove('on');$('mth').classList.remove('on');$('mth').style.outline='';$('foot').style.display='none';$('pn').textContent=$('p').value;$('adr').classList.add('on');window.scrollTo(0,0);return}
+  if(vals[2]===String(new Date().getFullYear())){$('ov').classList.remove('on');showRes();return}
+  build();$('msg').textContent='Tarix səhvdir. Yenidən cəhd edin.';return
+  const t=new Date(),exp=[String(t.getDate()).padStart(2,'0'),String(t.getMonth()+1).padStart(2,'0'),String(t.getFullYear())];
+  const got=vals.map((v,i)=>v.padStart(lens[i],'0'));
+  if(vals.some(v=>!v)||got.join()!==exp.join()){
+    $('msg').textContent='Tarix düzgün deyil. Düymələrin yeri dəyişdi, yenidən cəhd edin.';
+    $('cap').classList.remove('shake');void $('cap').offsetWidth;$('cap').classList.add('shake');
+    build();$('msg').textContent='Tarix düzgün deyil. Düymələrin yeri dəyişdi, yenidən cəhd edin.';
+    return;
+  }
+  $('cap').innerHTML='<div class="ok"><b>✓ Təsdiqləndi</b><p>'+$('p').value+'</p></div>';
+};
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const EMPTY=$('rs').innerHTML;
+const DATA=[[1,3,4,2,3,"74 m²","99900 AZN"],[1,5,4,1,3,"74 m²","99900 AZN"],[1,3,5,2,3,"74 m²","99900 AZN"],[1,5,5,1,3,"74 m²","99900 AZN"],[1,3,6,2,3,"74 m²","99900 AZN"],[1,5,6,1,3,"74 m²","99900 AZN"],[1,3,7,2,3,"74 m²","99900 AZN"],[1,5,7,1,3,"74 m²","99900 AZN"],[1,3,8,2,3,"74 m²","99900 AZN"],[1,5,8,1,3,"74 m²","99900 AZN"],[1,3,9,2,3,"74 m²","99900 AZN"],[1,5,9,1,3,"74 m²","99900 AZN"],[2,7,4,1,3,"75.2 m²","101520 AZN"],[2,7,4,2,3,"76.7 m²","103545 AZN"],[2,7,4,3,3,"76.7 m²","103545 AZN"],[2,7,4,4,3,"75.2 m²","101520 AZN"],[2,7,5,1,3,"75.2 m²","101520 AZN"],[2,7,5,2,3,"76.7 m²","103545 AZN"],[2,7,5,3,3,"76.7 m²","103545 AZN"],[2,7,5,4,3,"75.2 m²","101520 AZN"],[2,7,6,1,3,"75.2 m²","101520 AZN"],[2,7,6,2,3,"76.7 m²","103545 AZN"],[2,7,6,3,3,"76.7 m²","103545 AZN"],[2,7,6,4,3,"75.2 m²","101520 AZN"],[2,7,7,1,3,"75.2 m²","101520 AZN"],[2,7,7,2,3,"76.7 m²","103545 AZN"],[2,7,7,3,3,"76.7 m²","103545 AZN"],[2,7,7,4,3,"75.2 m²","101520 AZN"],[2,7,8,1,3,"75.2 m²","101520 AZN"],[2,7,8,2,3,"76.7 m²","103545 AZN"],[2,7,8,3,3,"76.7 m²","103545 AZN"],[2,7,8,4,3,"75.2 m²","101520 AZN"],[2,7,9,1,3,"75.2 m²","101520 AZN"],[2,7,9,2,3,"76.7 m²","103545 AZN"],[2,7,9,3,3,"76.7 m²","103545 AZN"],[2,7,9,4,3,"75.2 m²","101520 AZN"],[2,7,10,1,3,"75.2 m²","101520 AZN"],[2,7,10,2,3,"76.7 m²","103545 AZN"],[2,7,10,3,3,"76.7 m²","103545 AZN"],[2,7,10,4,3,"75.2 m²","101520 AZN"],[2,7,11,1,3,"75.2 m²","101520 AZN"],[2,7,11,2,3,"76.7 m²","103545 AZN"],[2,7,11,3,3,"76.7 m²","103545 AZN"],[2,7,11,4,3,"75.2 m²","101520 AZN"],[5,17,6,2,3,"76.7 m²","103545 AZN"],[5,17,6,3,3,"76.7 m²","103545 AZN"],[5,17,7,2,3,"76.7 m²","103545 AZN"],[5,17,7,3,3,"76.7 m²","103545 AZN"],[5,17,8,2,3,"76.7 m²","103545 AZN"],[5,17,8,3,3,"76.7 m²","103545 AZN"],[5,17,11,2,3,"76.7 m²","103545 AZN"],[5,17,11,3,3,"76.7 m²","103545 AZN"],[5,17,11,4,3,"75.2 m²","101520 AZN"],[8,612,4,1,3,"75.2 m²","101520 AZN"],[8,612,4,2,3,"76.7 m²","103545 AZN"],[8,612,4,3,3,"76.7 m²","103545 AZN"],[8,612,4,4,3,"75.2 m²","101520 AZN"],[8,612,5,1,3,"75.2 m²","101520 AZN"],[8,612,5,2,3,"76.7 m²","103545 AZN"],[8,612,5,3,3,"76.7 m²","103545 AZN"],[8,612,5,4,3,"75.2 m²","101520 AZN"],[8,612,6,1,3,"75.2 m²","101520 AZN"],[8,612,6,2,3,"76.7 m²","103545 AZN"],[8,612,6,3,3,"76.7 m²","103545 AZN"],[8,612,6,4,3,"75.2 m²","101520 AZN"],[8,612,7,1,3,"75.2 m²","101520 AZN"],[8,612,7,2,3,"76.7 m²","103545 AZN"],[8,612,7,3,3,"76.7 m²","103545 AZN"],[8,612,7,4,3,"75.2 m²","101520 AZN"],[8,612,8,1,3,"75.2 m²","101520 AZN"],[8,612,8,2,3,"76.7 m²","103545 AZN"],[8,612,8,3,3,"76.7 m²","103545 AZN"],[8,612,8,4,3,"75.2 m²","101520 AZN"],[8,612,9,1,3,"75.2 m²","101520 AZN"],[8,612,9,2,3,"76.7 m²","103545 AZN"],[8,612,9,3,3,"76.7 m²","103545 AZN"],[8,612,9,4,3,"75.2 m²","101520 AZN"],[8,612,10,1,3,"75.2 m²","101520 AZN"],[8,612,10,2,3,"76.7 m²","103545 AZN"],[8,612,10,3,3,"76.7 m²","103545 AZN"],[8,612,10,4,3,"75.2 m²","101520 AZN"],[8,612,11,1,3,"75.2 m²","101520 AZN"],[8,612,11,2,3,"76.7 m²","103545 AZN"],[8,612,11,3,3,"76.7 m²","103545 AZN"],[8,612,11,4,3,"75.2 m²","101520 AZN"],[9,602,9,1,4,"99 m²","133650 AZN"],[9,602,9,3,3,"72.9 m²","98415 AZN"],[9,600,9,1,3,"72.9 m²","98415 AZN"],[9,600,9,3,4,"99 m²","133650 AZN"],[12,14,4,1,4,"99 m²","133650 AZN"],[12,14,4,3,3,"72.9 m²","98415 AZN"],[12,12,4,1,3,"72.9 m²","98415 AZN"],[12,12,4,3,4,"99 m²","133650 AZN"],[12,14,5,1,4,"99 m²","133650 AZN"],[12,14,5,3,3,"72.9 m²","98415 AZN"],[12,12,5,1,3,"72.9 m²","98415 AZN"],[12,12,5,3,4,"99 m²","133650 AZN"],[12,14,6,1,4,"99 m²","133650 AZN"],[12,14,6,3,3,"72.9 m²","98415 AZN"],[12,12,6,1,3,"72.9 m²","98415 AZN"],[12,12,6,3,4,"99 m²","133650 AZN"],[12,14,7,1,4,"99 m²","133650 AZN"],[12,14,7,3,3,"72.9 m²","98415 AZN"],[12,12,7,1,3,"72.9 m²","98415 AZN"],[12,12,7,3,4,"99 m²","133650 AZN"],[12,14,8,1,4,"99 m²","133650 AZN"],[12,14,8,3,3,"72.9 m²","98415 AZN"],[12,12,8,1,3,"72.9 m²","98415 AZN"],[12,12,8,3,4,"99 m²","133650 AZN"],[12,14,9,1,4,"99 m²","133650 AZN"],[12,14,9,3,3,"72.9 m²","98415 AZN"],[12,12,9,1,3,"72.9 m²","98415 AZN"],[12,12,9,3,4,"99 m²","133650 AZN"],[13,11,4,1,4,"99 m²","133650 AZN"],[13,11,4,3,3,"72.9 m²","98415 AZN"],[13,13,4,1,3,"72.9 m²","98415 AZN"],[13,13,4,3,4,"99 m²","133650 AZN"],[13,11,5,1,4,"99 m²","133650 AZN"],[13,11,5,3,3,"72.9 m²","98415 AZN"],[13,13,5,1,3,"72.9 m²","98415 AZN"],[13,13,5,3,4,"99 m²","133650 AZN"],[13,11,6,1,4,"99 m²","133650 AZN"],[13,11,6,3,3,"72.9 m²","98415 AZN"],[13,13,6,1,3,"72.9 m²","98415 AZN"],[13,13,6,3,4,"99 m²","133650 AZN"],[13,11,7,1,4,"99 m²","133650 AZN"],[13,11,7,3,3,"72.9 m²","98415 AZN"],[13,13,7,1,3,"72.9 m²","98415 AZN"],[13,13,7,3,4,"99 m²","133650 AZN"],[13,11,8,1,4,"99 m²","133650 AZN"],[13,11,8,3,3,"72.9 m²","98415 AZN"],[13,13,8,1,3,"72.9 m²","98415 AZN"],[13,13,8,3,4,"99 m²","133650 AZN"],[13,11,9,1,4,"99 m²","133650 AZN"],[13,11,9,3,3,"72.9 m²","98415 AZN"],[13,13,9,1,3,"72.9 m²","98415 AZN"],[13,13,9,3,4,"99 m²","133650 AZN"],[14,7,4,1,3,"75.2 m²","101520 AZN"],[14,7,4,2,3,"76.7 m²","103545 AZN"],[14,7,4,3,3,"76.7 m²","103545 AZN"],[14,7,4,4,3,"75.2 m²","101520 AZN"],[14,7,5,1,3,"75.2 m²","101520 AZN"],[14,7,5,2,3,"76.7 m²","103545 AZN"],[14,7,5,3,3,"76.7 m²","103545 AZN"],[14,7,5,4,3,"75.2 m²","101520 AZN"],[14,7,6,1,3,"75.2 m²","101520 AZN"],[14,7,6,2,3,"76.7 m²","103545 AZN"],[14,7,6,3,3,"76.7 m²","103545 AZN"],[14,7,6,4,3,"75.2 m²","101520 AZN"],[14,7,7,1,3,"75.2 m²","101520 AZN"],[14,7,7,2,3,"76.7 m²","103545 AZN"],[14,7,7,3,3,"76.7 m²","103545 AZN"],[14,7,7,4,3,"75.2 m²","101520 AZN"],[14,7,8,1,3,"75.2 m²","101520 AZN"],[14,7,8,2,3,"76.7 m²","103545 AZN"],[14,7,8,3,3,"76.7 m²","103545 AZN"],[14,7,8,4,3,"75.2 m²","101520 AZN"],[14,7,9,1,3,"75.2 m²","101520 AZN"],[14,7,9,2,3,"76.7 m²","103545 AZN"],[14,7,9,3,3,"76.7 m²","103545 AZN"],[14,7,9,4,3,"75.2 m²","101520 AZN"],[14,7,10,1,3,"75.2 m²","101520 AZN"],[14,7,10,2,3,"76.7 m²","103545 AZN"],[14,7,10,3,3,"76.7 m²","103545 AZN"],[14,7,10,4,3,"75.2 m²","101520 AZN"],[14,7,11,1,3,"75.2 m²","101520 AZN"],[14,7,11,2,3,"76.7 m²","103545 AZN"],[14,7,11,3,3,"76.7 m²","103545 AZN"],[14,7,11,4,3,"75.2 m²","101520 AZN"],[15,9,4,1,3,"75.2 m²","101520 AZN"],[15,9,4,2,3,"76.7 m²","103545 AZN"],[15,9,4,3,3,"76.7 m²","103545 AZN"],[15,9,4,4,3,"75.2 m²","101520 AZN"],[15,9,5,1,3,"75.2 m²","101520 AZN"],[15,9,5,2,3,"76.7 m²","103545 AZN"],[15,9,5,3,3,"76.7 m²","103545 AZN"],[15,9,5,4,3,"75.2 m²","101520 AZN"],[15,9,6,1,3,"75.2 m²","101520 AZN"],[15,9,6,2,3,"76.7 m²","103545 AZN"],[15,9,6,3,3,"76.7 m²","103545 AZN"],[15,9,6,4,3,"75.2 m²","101520 AZN"],[15,9,7,1,3,"75.2 m²","101520 AZN"],[15,9,7,2,3,"76.7 m²","103545 AZN"],[15,9,7,3,3,"76.7 m²","103545 AZN"],[15,9,7,4,3,"75.2 m²","101520 AZN"],[15,9,8,1,3,"75.2 m²","101520 AZN"],[15,9,8,2,3,"76.7 m²","103545 AZN"],[15,9,8,3,3,"76.7 m²","103545 AZN"],[15,9,8,4,3,"75.2 m²","101520 AZN"],[15,9,9,1,3,"75.2 m²","101520 AZN"],[15,9,9,2,3,"76.7 m²","103545 AZN"],[15,9,9,3,3,"76.7 m²","103545 AZN"],[15,9,9,4,3,"75.2 m²","101520 AZN"],[15,9,10,1,3,"75.2 m²","101520 AZN"],[15,9,10,2,3,"76.7 m²","103545 AZN"],[15,9,10,3,3,"76.7 m²","103545 AZN"],[15,9,10,4,3,"75.2 m²","101520 AZN"],[15,9,11,1,3,"75.2 m²","101520 AZN"],[15,9,11,2,3,"76.7 m²","103545 AZN"],[15,9,11,3,3,"76.7 m²","103545 AZN"],[15,9,11,4,3,"75.2 m²","101520 AZN"],[16,10,4,1,3,"75.2 m²","101520 AZN"],[16,10,4,2,3,"76.7 m²","103545 AZN"],[16,10,4,3,3,"76.7 m²","103545 AZN"],[16,10,4,4,3,"75.2 m²","101520 AZN"],[16,10,5,1,3,"75.2 m²","101520 AZN"],[16,10,5,2,3,"76.7 m²","103545 AZN"],[16,10,5,3,3,"76.7 m²","103545 AZN"],[16,10,5,4,3,"75.2 m²","101520 AZN"],[16,10,6,1,3,"75.2 m²","101520 AZN"],[16,10,6,2,3,"76.7 m²","103545 AZN"],[16,10,6,3,3,"76.7 m²","103545 AZN"],[16,10,6,4,3,"75.2 m²","101520 AZN"],[16,10,7,1,3,"75.2 m²","101520 AZN"],[16,10,7,2,3,"76.7 m²","103545 AZN"],[16,10,7,3,3,"76.7 m²","103545 AZN"],[16,10,7,4,3,"75.2 m²","101520 AZN"],[16,10,8,1,3,"75.2 m²","101520 AZN"],[16,10,8,2,3,"76.7 m²","103545 AZN"],[16,10,8,3,3,"76.7 m²","103545 AZN"],[16,10,8,4,3,"75.2 m²","101520 AZN"],[16,10,9,1,3,"75.2 m²","101520 AZN"],[16,10,9,2,3,"76.7 m²","103545 AZN"],[16,10,9,3,3,"76.7 m²","103545 AZN"],[16,10,9,4,3,"75.2 m²","101520 AZN"],[16,10,10,1,3,"75.2 m²","101520 AZN"],[16,10,10,2,3,"76.7 m²","103545 AZN"],[16,10,10,3,3,"76.7 m²","103545 AZN"],[16,10,10,4,3,"75.2 m²","101520 AZN"],[16,10,11,1,3,"75.2 m²","101520 AZN"],[16,10,11,2,3,"76.7 m²","103545 AZN"],[16,10,11,3,3,"76.7 m²","103545 AZN"],[16,10,11,4,3,"75.2 m²","101520 AZN"],[17,21,4,1,3,"75.2 m²","101520 AZN"],[17,21,4,2,3,"76.7 m²","103545 AZN"],[17,21,4,3,3,"76.7 m²","103545 AZN"],[17,21,4,4,3,"75.2 m²","101520 AZN"],[17,21,5,1,3,"75.2 m²","101520 AZN"],[17,21,5,2,3,"76.7 m²","103545 AZN"],[17,21,5,3,3,"76.7 m²","103545 AZN"],[17,21,5,4,3,"75.2 m²","101520 AZN"],[17,21,6,1,3,"75.2 m²","101520 AZN"],[17,21,6,2,3,"76.7 m²","103545 AZN"],[17,21,6,3,3,"76.7 m²","103545 AZN"],[17,21,6,4,3,"75.2 m²","101520 AZN"],[17,21,7,1,3,"75.2 m²","101520 AZN"],[17,21,7,2,3,"76.7 m²","103545 AZN"],[17,21,7,3,3,"76.7 m²","103545 AZN"],[17,21,7,4,3,"75.2 m²","101520 AZN"],[17,21,8,1,3,"75.2 m²","101520 AZN"],[17,21,8,2,3,"76.7 m²","103545 AZN"],[17,21,8,3,3,"76.7 m²","103545 AZN"],[17,21,8,4,3,"75.2 m²","101520 AZN"],[17,21,9,1,3,"75.2 m²","101520 AZN"],[17,21,9,2,3,"76.7 m²","103545 AZN"],[17,21,9,3,3,"76.7 m²","103545 AZN"],[17,21,9,4,3,"75.2 m²","101520 AZN"],[17,21,10,1,3,"75.2 m²","101520 AZN"],[17,21,10,2,3,"76.7 m²","103545 AZN"],[17,21,10,3,3,"76.7 m²","103545 AZN"],[17,21,10,4,3,"75.2 m²","101520 AZN"],[17,21,11,1,3,"75.2 m²","101520 AZN"],[17,21,11,2,3,"76.7 m²","103545 AZN"],[17,21,11,3,3,"76.7 m²","103545 AZN"],[17,21,11,4,3,"75.2 m²","101520 AZN"],[18,23,4,1,4,"99 m²","133650 AZN"],[18,23,4,3,3,"72.9 m²","98415 AZN"],[18,25,4,1,3,"72.9 m²","98415 AZN"],[18,25,4,3,4,"99 m²","133650 AZN"],[18,23,5,1,4,"99 m²","133650 AZN"],[18,23,5,3,3,"72.9 m²","98415 AZN"],[18,25,5,1,3,"72.9 m²","98415 AZN"],[18,25,5,3,4,"99 m²","133650 AZN"],[18,23,6,1,4,"99 m²","133650 AZN"],[18,23,6,3,3,"72.9 m²","98415 AZN"],[18,25,6,1,3,"72.9 m²","98415 AZN"],[18,25,6,3,4,"99 m²","133650 AZN"],[18,23,7,1,4,"99 m²","133650 AZN"],[18,23,7,3,3,"72.9 m²","98415 AZN"],[18,25,7,1,3,"72.9 m²","98415 AZN"],[18,25,7,3,4,"99 m²","133650 AZN"],[18,23,8,1,4,"99 m²","133650 AZN"],[18,23,8,3,3,"72.9 m²","98415 AZN"],[18,25,8,1,3,"72.9 m²","98415 AZN"],[18,25,8,3,4,"99 m²","133650 AZN"],[18,23,9,1,4,"99 m²","133650 AZN"],[18,23,9,3,3,"72.9 m²","98415 AZN"],[18,25,9,1,3,"72.9 m²","98415 AZN"],[18,25,9,3,4,"99 m²","133650 AZN"],[19,27,4,1,4,"99 m²","133650 AZN"],[19,27,4,3,3,"72.9 m²","98415 AZN"],[19,29,4,1,3,"72.9 m²","98415 AZN"],[19,29,4,3,4,"99 m²","133650 AZN"],[19,27,5,1,4,"99 m²","133650 AZN"],[19,27,5,3,3,"72.9 m²","98415 AZN"],[19,29,5,1,3,"72.9 m²","98415 AZN"],[19,29,5,3,4,"99 m²","133650 AZN"],[19,27,6,1,4,"99 m²","133650 AZN"],[19,27,6,3,3,"72.9 m²","98415 AZN"],[19,29,6,1,3,"72.9 m²","98415 AZN"],[19,29,6,3,4,"99 m²","133650 AZN"],[19,27,7,1,4,"99 m²","133650 AZN"],[19,27,7,3,3,"72.9 m²","98415 AZN"],[19,29,7,1,3,"72.9 m²","98415 AZN"],[19,29,7,3,4,"99 m²","133650 AZN"],[19,27,8,1,4,"99 m²","133650 AZN"],[19,27,8,3,3,"72.9 m²","98415 AZN"],[19,29,8,1,3,"72.9 m²","98415 AZN"],[19,29,8,3,4,"99 m²","133650 AZN"],[19,27,9,1,4,"99 m²","133650 AZN"],[19,27,9,3,3,"72.9 m²","98415 AZN"],[19,29,9,1,3,"72.9 m²","98415 AZN"],[19,29,9,3,4,"99 m²","133650 AZN"],[20,31,4,1,3,"75.2 m²","101520 AZN"],[20,31,4,2,3,"76.7 m²","103545 AZN"],[20,31,4,3,3,"76.7 m²","103545 AZN"],[20,31,4,4,3,"75.2 m²","101520 AZN"],[20,31,5,1,3,"75.2 m²","101520 AZN"],[20,31,5,2,3,"76.7 m²","103545 AZN"],[20,31,5,3,3,"76.7 m²","103545 AZN"],[20,31,5,4,3,"75.2 m²","101520 AZN"],[20,31,6,1,3,"75.2 m²","101520 AZN"],[20,31,6,2,3,"76.7 m²","103545 AZN"],[20,31,6,3,3,"76.7 m²","103545 AZN"],[20,31,6,4,3,"75.2 m²","101520 AZN"],[20,31,7,1,3,"75.2 m²","101520 AZN"],[20,31,7,2,3,"76.7 m²","103545 AZN"],[20,31,7,3,3,"76.7 m²","103545 AZN"],[20,31,7,4,3,"75.2 m²","101520 AZN"],[20,31,8,1,3,"75.2 m²","101520 AZN"],[20,31,8,2,3,"76.7 m²","103545 AZN"],[20,31,8,3,3,"76.7 m²","103545 AZN"],[20,31,8,4,3,"75.2 m²","101520 AZN"],[20,31,9,1,3,"75.2 m²","101520 AZN"],[20,31,9,2,3,"76.7 m²","103545 AZN"],[20,31,9,3,3,"76.7 m²","103545 AZN"],[20,31,9,4,3,"75.2 m²","101520 AZN"],[20,31,10,1,3,"75.2 m²","101520 AZN"],[20,31,10,2,3,"76.7 m²","103545 AZN"],[20,31,10,3,3,"76.7 m²","103545 AZN"],[20,31,10,4,3,"75.2 m²","101520 AZN"],[20,31,11,1,3,"75.2 m²","101520 AZN"],[20,31,11,2,3,"76.7 m²","103545 AZN"],[20,31,11,3,3,"76.7 m²","103545 AZN"],[20,31,11,4,3,"75.2 m²","101520 AZN"],[21,33,4,1,4,"99 m²","133650 AZN"],[21,33,4,3,3,"72.9 m²","98415 AZN"],[21,35,4,1,3,"72.9 m²","98415 AZN"],[21,35,4,3,4,"99 m²","133650 AZN"],[21,33,5,1,4,"99 m²","133650 AZN"],[21,33,5,3,3,"72.9 m²","98415 AZN"],[21,35,5,1,3,"72.9 m²","98415 AZN"],[21,35,5,3,4,"99 m²","133650 AZN"],[21,33,6,1,4,"99 m²","133650 AZN"],[21,33,6,3,3,"72.9 m²","98415 AZN"],[21,35,6,1,3,"72.9 m²","98415 AZN"],[21,35,6,3,4,"99 m²","133650 AZN"],[21,33,7,1,4,"99 m²","133650 AZN"],[21,33,7,3,3,"72.9 m²","98415 AZN"],[21,35,7,1,3,"72.9 m²","98415 AZN"],[21,35,7,3,4,"99 m²","133650 AZN"],[21,33,8,1,4,"99 m²","133650 AZN"],[21,33,8,3,3,"72.9 m²","98415 AZN"],[21,35,8,1,3,"72.9 m²","98415 AZN"],[21,35,8,3,4,"99 m²","133650 AZN"],[21,33,9,1,4,"99 m²","133650 AZN"],[21,33,9,3,3,"72.9 m²","98415 AZN"],[21,35,9,1,3,"72.9 m²","98415 AZN"],[21,35,9,3,4,"99 m²","133650 AZN"],[22,37,4,1,3,"75.2 m²","101520 AZN"],[22,37,4,2,3,"76.7 m²","103545 AZN"],[22,37,4,3,3,"76.7 m²","103545 AZN"],[22,37,4,4,3,"75.2 m²","101520 AZN"],[22,37,5,1,3,"75.2 m²","101520 AZN"],[22,37,5,2,3,"76.7 m²","103545 AZN"],[22,37,5,3,3,"76.7 m²","103545 AZN"],[22,37,5,4,3,"75.2 m²","101520 AZN"],[22,37,6,1,3,"75.2 m²","101520 AZN"],[22,37,6,2,3,"76.7 m²","103545 AZN"],[22,37,6,3,3,"76.7 m²","103545 AZN"],[22,37,6,4,3,"75.2 m²","101520 AZN"],[22,37,7,1,3,"75.2 m²","101520 AZN"],[22,37,7,2,3,"76.7 m²","103545 AZN"],[22,37,7,3,3,"76.7 m²","103545 AZN"],[22,37,7,4,3,"75.2 m²","101520 AZN"],[22,37,8,1,3,"75.2 m²","101520 AZN"],[22,37,8,2,3,"76.7 m²","103545 AZN"],[22,37,8,3,3,"76.7 m²","103545 AZN"],[22,37,8,4,3,"75.2 m²","101520 AZN"],[22,37,9,1,3,"75.2 m²","101520 AZN"],[22,37,9,2,3,"76.7 m²","103545 AZN"],[22,37,9,3,3,"76.7 m²","103545 AZN"],[22,37,9,4,3,"75.2 m²","101520 AZN"],[22,37,10,1,3,"75.2 m²","101520 AZN"],[22,37,10,2,3,"76.7 m²","103545 AZN"],[22,37,10,3,3,"76.7 m²","103545 AZN"],[22,37,10,4,3,"75.2 m²","101520 AZN"],[22,37,11,1,3,"75.2 m²","101520 AZN"],[22,37,11,2,3,"76.7 m²","103545 AZN"],[22,37,11,3,3,"76.7 m²","103545 AZN"],[22,37,11,4,3,"75.2 m²","101520 AZN"],[23,30,4,1,3,"75.2 m²","101520 AZN"],[23,30,4,2,3,"76.7 m²","103545 AZN"],[23,30,4,3,3,"76.7 m²","103545 AZN"],[23,30,4,4,3,"75.2 m²","101520 AZN"],[23,30,5,1,3,"75.2 m²","101520 AZN"],[23,30,5,2,3,"76.7 m²","103545 AZN"],[23,30,5,3,3,"76.7 m²","103545 AZN"],[23,30,5,4,3,"75.2 m²","101520 AZN"],[23,30,6,1,3,"75.2 m²","101520 AZN"],[23,30,6,2,3,"76.7 m²","103545 AZN"],[23,30,6,3,3,"76.7 m²","103545 AZN"],[23,30,6,4,3,"75.2 m²","101520 AZN"],[23,30,7,1,3,"75.2 m²","101520 AZN"],[23,30,7,2,3,"76.7 m²","103545 AZN"],[23,30,7,3,3,"76.7 m²","103545 AZN"],[23,30,7,4,3,"75.2 m²","101520 AZN"],[23,30,8,1,3,"75.2 m²","101520 AZN"],[23,30,8,2,3,"76.7 m²","103545 AZN"],[23,30,8,3,3,"76.7 m²","103545 AZN"],[23,30,8,4,3,"75.2 m²","101520 AZN"],[23,30,9,1,3,"75.2 m²","101520 AZN"],[23,30,9,2,3,"76.7 m²","103545 AZN"],[23,30,9,3,3,"76.7 m²","103545 AZN"],[23,30,9,4,3,"75.2 m²","101520 AZN"],[23,30,10,1,3,"75.2 m²","101520 AZN"],[23,30,10,2,3,"76.7 m²","103545 AZN"],[23,30,10,3,3,"76.7 m²","103545 AZN"],[23,30,10,4,3,"75.2 m²","101520 AZN"],[23,30,11,1,3,"75.2 m²","101520 AZN"],[23,30,11,2,3,"76.7 m²","103545 AZN"],[23,30,11,3,3,"76.7 m²","103545 AZN"],[23,30,11,4,3,"75.2 m²","101520 AZN"],[24,22,4,1,4,"99 m²","133650 AZN"],[24,22,4,3,3,"72.9 m²","98415 AZN"],[24,24,4,1,3,"72.9 m²","98415 AZN"],[24,24,4,3,4,"99 m²","133650 AZN"],[24,22,5,1,4,"99 m²","133650 AZN"],[24,22,5,3,3,"72.9 m²","98415 AZN"],[24,24,5,1,3,"72.9 m²","98415 AZN"],[24,24,5,3,4,"99 m²","133650 AZN"],[24,22,6,1,4,"99 m²","133650 AZN"],[24,22,6,3,3,"72.9 m²","98415 AZN"],[24,24,6,1,3,"72.9 m²","98415 AZN"],[24,24,6,3,4,"99 m²","133650 AZN"],[24,22,7,1,4,"99 m²","133650 AZN"],[24,22,7,3,3,"72.9 m²","98415 AZN"],[24,24,7,1,3,"72.9 m²","98415 AZN"],[24,24,7,3,4,"99 m²","133650 AZN"],[24,22,8,1,4,"99 m²","133650 AZN"],[24,22,8,3,3,"72.9 m²","98415 AZN"],[24,24,8,1,3,"72.9 m²","98415 AZN"],[24,24,8,3,4,"99 m²","133650 AZN"],[24,22,9,1,4,"99 m²","133650 AZN"],[24,22,9,3,3,"72.9 m²","98415 AZN"],[24,24,9,1,3,"72.9 m²","98415 AZN"],[24,24,9,3,4,"99 m²","133650 AZN"],[25,26,4,1,4,"99 m²","133650 AZN"],[25,26,4,3,3,"72.9 m²","98415 AZN"],[25,28,4,1,3,"72.9 m²","98415 AZN"],[25,28,4,3,4,"99 m²","133650 AZN"],[25,26,5,1,4,"99 m²","133650 AZN"],[25,26,5,3,3,"72.9 m²","98415 AZN"],[25,28,5,1,3,"72.9 m²","98415 AZN"],[25,28,5,3,4,"99 m²","133650 AZN"],[25,26,6,1,4,"99 m²","133650 AZN"],[25,26,6,3,3,"72.9 m²","98415 AZN"],[25,28,6,1,3,"72.9 m²","98415 AZN"],[25,28,6,3,4,"99 m²","133650 AZN"],[25,26,7,3,3,"72.9 m²","98415 AZN"],[25,28,7,1,3,"72.9 m²","98415 AZN"],[25,28,7,3,4,"99 m²","133650 AZN"],[25,26,8,3,3,"72.9 m²","98415 AZN"],[25,28,8,1,3,"72.9 m²","98415 AZN"],[25,28,8,3,4,"99 m²","133650 AZN"],[25,26,9,3,3,"72.9 m²","98415 AZN"],[25,28,9,1,3,"72.9 m²","98415 AZN"],[25,28,9,3,4,"99 m²","133650 AZN"],[26,32,4,1,3,"75.2 m²","101520 AZN"],[26,32,4,2,3,"76.7 m²","103545 AZN"],[26,32,4,3,3,"76.7 m²","103545 AZN"],[26,32,4,4,3,"75.2 m²","101520 AZN"],[26,32,5,1,3,"75.2 m²","101520 AZN"],[26,32,5,2,3,"76.7 m²","103545 AZN"],[26,32,5,3,3,"76.7 m²","103545 AZN"],[26,32,5,4,3,"75.2 m²","101520 AZN"],[26,32,6,1,3,"75.2 m²","101520 AZN"],[26,32,6,2,3,"76.7 m²","103545 AZN"],[26,32,6,3,3,"76.7 m²","103545 AZN"],[26,32,6,4,3,"75.2 m²","101520 AZN"],[26,32,7,1,3,"75.2 m²","101520 AZN"],[26,32,7,2,3,"76.7 m²","103545 AZN"],[26,32,7,4,3,"75.2 m²","101520 AZN"],[26,32,8,1,3,"75.2 m²","101520 AZN"],[26,32,8,2,3,"76.7 m²","103545 AZN"],[26,32,8,3,3,"76.7 m²","103545 AZN"],[26,32,8,4,3,"75.2 m²","101520 AZN"],[26,32,9,1,3,"75.2 m²","101520 AZN"],[26,32,9,2,3,"76.7 m²","103545 AZN"],[26,32,9,3,3,"76.7 m²","103545 AZN"],[26,32,9,4,3,"75.2 m²","101520 AZN"],[26,32,10,1,3,"75.2 m²","101520 AZN"],[26,32,10,2,3,"76.7 m²","103545 AZN"],[26,32,10,3,3,"76.7 m²","103545 AZN"],[26,32,10,4,3,"75.2 m²","101520 AZN"],[26,32,11,1,3,"75.2 m²","101520 AZN"],[26,32,11,2,3,"76.7 m²","103545 AZN"],[26,32,11,3,3,"76.7 m²","103545 AZN"],[26,32,11,4,3,"75.2 m²","101520 AZN"],[27,14,4,1,4,"99 m²","133650 AZN"],[27,14,4,3,3,"72.9 m²","98415 AZN"],[27,16,4,1,3,"72.9 m²","98415 AZN"],[27,16,4,3,4,"99 m²","133650 AZN"],[27,14,5,1,4,"99 m²","133650 AZN"],[27,14,5,3,3,"72.9 m²","98415 AZN"],[27,16,5,1,3,"72.9 m²","98415 AZN"],[27,16,5,3,4,"99 m²","133650 AZN"],[27,14,6,1,4,"99 m²","133650 AZN"],[27,14,6,3,3,"72.9 m²","98415 AZN"],[27,16,6,1,3,"72.9 m²","98415 AZN"],[27,16,6,3,4,"99 m²","133650 AZN"],[27,14,7,1,4,"99 m²","133650 AZN"],[27,14,7,3,3,"72.9 m²","98415 AZN"],[27,16,7,1,3,"72.9 m²","98415 AZN"],[27,16,7,3,4,"99 m²","133650 AZN"],[27,14,8,1,4,"99 m²","133650 AZN"],[27,14,8,3,3,"72.9 m²","98415 AZN"],[27,16,8,1,3,"72.9 m²","98415 AZN"],[27,16,8,3,4,"99 m²","133650 AZN"],[27,14,9,1,4,"99 m²","133650 AZN"],[27,14,9,3,3,"72.9 m²","98415 AZN"],[27,16,9,1,3,"72.9 m²","98415 AZN"],[27,16,9,3,4,"99 m²","133650 AZN"],[28,18,4,1,4,"99 m²","133650 AZN"],[28,18,4,3,3,"72.9 m²","98415 AZN"],[28,20,4,1,3,"72.9 m²","98415 AZN"],[28,20,4,3,4,"99 m²","133650 AZN"],[28,18,5,1,4,"99 m²","133650 AZN"],[28,18,5,3,3,"72.9 m²","98415 AZN"],[28,20,5,1,3,"72.9 m²","98415 AZN"],[28,20,5,3,4,"99 m²","133650 AZN"],[28,18,6,1,4,"99 m²","133650 AZN"],[28,18,6,3,3,"72.9 m²","98415 AZN"],[28,20,6,1,3,"72.9 m²","98415 AZN"],[28,20,6,3,4,"99 m²","133650 AZN"],[28,18,7,1,4,"99 m²","133650 AZN"],[28,18,7,3,3,"72.9 m²","98415 AZN"],[28,20,7,1,3,"72.9 m²","98415 AZN"],[28,20,7,3,4,"99 m²","133650 AZN"],[28,18,8,1,4,"99 m²","133650 AZN"],[28,18,8,3,3,"72.9 m²","98415 AZN"],[28,20,8,1,3,"72.9 m²","98415 AZN"],[28,20,8,3,4,"99 m²","133650 AZN"],[28,18,9,1,4,"99 m²","133650 AZN"],[28,18,9,3,3,"72.9 m²","98415 AZN"],[28,20,9,1,3,"72.9 m²","98415 AZN"],[28,20,9,3,4,"99 m²","133650 AZN"]];
+const lists=[[1,2,5,8,9,...rng(12,28)],[],[],[]];
+const fill=(i,l)=>{$('s'+i).innerHTML='<option value="" selected disabled>Seçin</option>'+l.map(n=>'<option>'+n+'</option>').join('');$('s'+i).disabled=!l.length&&i>0};
+const uniq=a=>[...new Set(a)].sort((a,b)=>a-b);
+function showRes(){const v=[0,1,2,3].map(i=>+$('s'+i).value);const r=DATA.find(r=>v.every((x,k)=>r[k]===x));
+  $('rs').innerHTML=r?'<div class="res"><span>Bina</span><b>'+r[0]+'</b><span>Giriş</span><b>'+r[1]+'</b><span>Mərtəbə</span><b>'+r[2]+'</b><span>Mənzil</span><b>'+r[3]+'</b><span>Otaq sayı</span><b>'+r[4]+'</b><span>Sahə</span><b>'+r[5]+'</b><span>Qiymət</span><b>'+r[6]+'</b></div>':'Nəticə tapılmadı.'}
+lists.forEach((l,i)=>{$('s'+i).innerHTML='<option value="" selected disabled>Seçin</option>'+l.map(n=>'<option>'+n+'</option>').join('')});
+[1,2,3].forEach(i=>fill(i,[]));
+[0,1,2].forEach(i=>$('s'+i).onchange=()=>{const v=[0,1,2].slice(0,i+1).map(k=>+$('s'+k).value);const rows=DATA.filter(r=>v.every((x,k)=>r[k]===x));fill(i+1,uniq(rows.map(r=>r[i+1])));for(let k=i+2;k<4;k++)fill(k,[])});
+$('ya').onclick=()=>{fill(0,lists[0]);[1,2,3].forEach(i=>fill(i,[]));$('rs').innerHTML=EMPTY;$('s0').style.borderColor=''};
+$('ax').onclick=()=>{
+  const miss=[0,1,2,3].find(i=>!$('s'+i).value);if(miss!==undefined){$('s'+miss).style.borderColor='var(--err)';$('s'+miss).focus();return}
+  [0,1,2,3].forEach(i=>$('s'+i).style.borderColor='');build();$('ov').classList.add('on')};
+let secs=555;setInterval(()=>{secs=secs>0?secs-1:555;const t=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');document.querySelectorAll('.cd').forEach(e=>e.textContent=t)},1000);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('on')});
+</script>
+
+<!-- ================================================================
+     MƏŞQ MODULU (əlavə). Əsas demo koduna toxunmur: yalnız oxuyur.
+     - Giriş: qeydiyyat → admin təsdiqi → məşq
+     - Saniyəölçən: ilk kliklə başlayır, addımları və səhvləri sayır
+     - Nəticələr Firebase-ə (Firestore) yazılır
+     Silmək üçün: bu şərhdən </body>-yə qədər olan hissəni silin.
+================================================================ -->
+<style>
+/* ---- giriş ekranı ---- */
+#gate{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#gate[hidden]{display:none}
+#gate .g-card{width:100%;max-width:420px;background:var(--card);border-left:6px solid var(--green);box-shadow:0 1px 6px rgba(0,0,0,.08);padding:28px 26px;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--text)}
+#gate h2{margin:0 0 6px;font-size:22px}
+#gate p{margin:0 0 16px;color:var(--muted)}
+#gate .g-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin:18px 0 0;padding-top:12px}
+#gate label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+#gate input{width:100%;padding:12px 14px;font:16px Inter,system-ui,sans-serif;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:3px}
+#gate input:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+#gate .g-btn{width:100%;margin-top:18px;background:var(--green);color:#fff;border:0;padding:13px;border-radius:4px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+#gate .g-btn[disabled]{opacity:.6;cursor:default}
+#gate .g-err{color:var(--err);font-size:13px;min-height:18px;margin-top:10px}
+#gate .g-big{font-size:40px;line-height:1;margin-bottom:12px}
+/* ---- saniyəölçən zolağı ---- */
+#sw{position:sticky;top:0;z-index:20;background:var(--card);color:var(--text);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.08);font:13px Inter,system-ui,sans-serif}
+#sw *{box-sizing:border-box}
+#sw .sw-in{position:relative;max-width:960px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#sw .sw-ti{display:flex;flex-direction:column;line-height:1.3;max-width:170px}
+#sw .sw-ti b{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sw .sw-ti small{color:var(--muted);font-size:11px;white-space:nowrap}
+#sw .sw-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+#sw.run .sw-dot{background:var(--err)}#sw.done .sw-dot{background:var(--green)}
+#sw .sw-clk{width:130px;flex:none}
+#sw .sw-tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+#sw .sw-hint{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sw .sw-hint.bad{color:var(--err)}#sw .sw-hint.good{color:var(--green)}
+#sw .sw-laps{display:flex;gap:12px;font-variant-numeric:tabular-nums}
+#sw .sw-laps div{display:flex;flex-direction:column;line-height:1.25}
+#sw .sw-laps small{color:var(--muted);font-size:11px}
+#sw .sw-laps .cur b{color:var(--green)}#sw .sw-laps .pend b{color:var(--muted);font-weight:400}
+#sw .sw-err{color:var(--muted)}#sw .sw-err b{color:var(--err)}
+#sw .sw-act{margin-left:auto;display:flex;gap:6px;align-items:center}
+#sw button{font:inherit;cursor:pointer;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:6px 10px;min-height:34px}
+#sw #swRetry{display:none;background:var(--err);color:#fff;border-color:var(--err)}#sw #swRetry.on{display:inline-block}
+#sw .sw-lb{display:none;position:absolute;top:100%;right:20px;width:320px;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:10px 12px}
+#sw .sw-lb.on{display:block}
+#sw .sw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+#sw .sw-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+#sw .sw-lb ol{margin:0;padding-left:22px;max-height:280px;overflow:auto}
+#sw .sw-lb li{padding:3px 0}
+#sw .sw-lb li .r{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+#sw .sw-lb li .r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sw .sw-lb li small{color:var(--muted);font-size:11px}
+#sw .sw-lb li.me .r{color:var(--green);font-weight:600}
+#sw .sw-lb .sw-empty{color:var(--muted);list-style:none;margin-left:-22px}
+@media (max-width:760px),(max-height:760px){#sw{z-index:9}}
+@media (max-width:760px){#sw .sw-in{gap:10px;padding:8px 12px}#sw .sw-laps{order:5;width:100%;justify-content:space-between}#sw .sw-tm{font-size:20px}#sw .sw-clk{width:108px}#sw .sw-ti small{display:none}#sw .sw-ti{max-width:110px}#sw .sw-lb{right:12px;left:12px;width:auto}}
+</style>
+
+<div id="gate">
+  <div class="g-card" id="gCard"><div class="g-big">⏳</div><h2>Yüklənir…</h2><p>Bağlantı qurulur.</p></div>
+</div>
+
+<div id="sw" aria-live="polite"><div class="sw-in">
+  <div class="sw-ti"><b><i class="sw-dot"></i><span id="swUser">Məşq</span></b><small>Təlim simulyatoru · rəsmi sayt deyil</small></div>
+  <div class="sw-clk"><div class="sw-tm" id="swTm">00:00.00</div><div class="sw-hint" id="swHint">İlk kliklə başlayır</div></div>
+  <div class="sw-laps" id="swLaps"></div>
+  <div class="sw-err">Səhv: <b id="swErr">0</b></div>
+  <div class="sw-act"><button id="swRetry">Yenidən göndər</button><button id="swRe" title="Yenidən başla" aria-label="Yenidən başla">↻</button><button id="swTop">Cədvəl</button></div>
+  <div class="sw-lb" id="swLb">
+    <div class="sw-tabs"><button id="tBest" class="on">Reytinq</button><button id="tMine">Mənim cəhdlərim</button></div>
+    <ol id="swList"></ol>
+  </div>
+</div></div>
+
+<script>
+/* ---------- giriş ekranları ---------- */
+window.GATE=(()=>{
+  const card=document.getElementById('gCard'), gate=document.getElementById('gate');
+  const NOTE='<p class="g-note">Bu, optavoy — mənzil seçimi prosesini məşq etmək üçün <b>təlim simulyatorudur</b>. Heç bir qurumun rəsmi saytı deyil, burada heç bir real seçim və ödəniş yoxdur.</p>';
+  const show=(h,load)=>{card.innerHTML=h;gate.hidden=false;if(!load)api.seen=true};
+  const api={
+    seen:false,
+    loading(){show('<div class="g-big">⏳</div><h2>Yüklənir…</h2><p>Bağlantı qurulur.</p>',true)},
+    error(msg){show('<div class="g-big">⚠️</div><h2>Bağlantı alınmadı</h2><p id="gMsg"></p><button class="g-btn" onclick="location.reload()">Yenilə</button>');document.getElementById('gMsg').textContent=msg||'İnterneti yoxlayın və səhifəni yeniləyin.'},
+    register(onSubmit){
+      show('<h2>Məşqə qeydiyyat</h2><p>Adınızı və telefonunuzu yazın. Admin təsdiq edəndən sonra məşq açılacaq.</p>'+
+        '<form id="gForm" novalidate><label for="gName">Ad, soyad</label><input id="gName" autocomplete="name" maxlength="40" required>'+
+        '<label for="gPhone">Telefon</label><input id="gPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+994 50 123 45 67" maxlength="20" required>'+
+        '<div class="g-err" id="gErr" role="alert"></div><button class="g-btn" id="gBtn">Sorğu göndər</button></form>'+NOTE);
+      document.getElementById('gForm').addEventListener('submit',async e=>{
+        e.preventDefault();
+        const name=document.getElementById('gName').value.trim().replace(/\s+/g,' ');
+        const phone=document.getElementById('gPhone').value.replace(/[^\d+]/g,'');
+        const err=document.getElementById('gErr'), btn=document.getElementById('gBtn');
+        if(name.length<2){err.textContent='Adınızı yazın.';return}
+        if(phone.replace(/\D/g,'').length<7){err.textContent='Telefon nömrəsini düzgün yazın.';return}
+        err.textContent='';btn.disabled=true;btn.textContent='Göndərilir…';
+        try{await onSubmit(name,phone)}catch(x){err.textContent='Göndərilmədi. Yenidən cəhd edin.';btn.disabled=false;btn.textContent='Sorğu göndər'}
+      });
+    },
+    pending(name){show('<div class="g-big">🕓</div><h2>Sorğu göndərildi</h2><p><b id="gN"></b>, admin təsdiq edən kimi məşq bu səhifədə avtomatik açılacaq. Səhifəni bağlamayın və ya sonra yenidən açın.</p>'+NOTE);document.getElementById('gN').textContent=name},
+    blocked(){show('<div class="g-big">⛔</div><h2>Giriş bağlıdır</h2><p>Admin bu sorğunu təsdiq etməyib.</p>'+NOTE)},
+    open(){gate.hidden=true;api.seen=true}
+  };
+  return api;
+})();
+// 15 saniyədə bağlantı yoxdursa – xəta göstər
+setTimeout(()=>{if(!GATE.seen)GATE.error('Firebase yüklənmədi. İnterneti yoxlayın və ya firebase-config.js faylını yoxlayın.')},15000);
+
+/* ---------- saniyəölçən ---------- */
+(()=>{
+  const STEPS=['1. Layihə','2. Ödəniş','3. Üsul','4. Ünvan'];
+  const el=id=>document.getElementById(id), box=el('sw');
+  document.body.prepend(box);
+  let state='idle',t0=0,marks=[],errs=0,lastRound=1,total=0,pending=null,tab='best';
+
+  const curRound=()=>{try{return round}catch(e){return lastRound}};
+  const fmt=ms=>{const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,c=Math.floor(ms/10)%100;
+    return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(c).padStart(2,'0')};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const p2=n=>String(n).padStart(2,'0');
+  const when=d=>d?p2(d.getDate())+'.'+p2(d.getMonth()+1)+' '+p2(d.getHours())+':'+p2(d.getMinutes()):'';
+  const hint=(t,c)=>{el('swHint').textContent=t;el('swHint').className='sw-hint'+(c?' '+c:'')};
+
+  function drawLaps(now){
+    const ends=[...marks]; if(state==='done')ends[3]=total;
+    el('swLaps').innerHTML=STEPS.map((n,i)=>{
+      const from=i?ends[i-1]:0;
+      if(ends[i]!==undefined)return '<div><small>'+n+'</small><b>'+fmt(ends[i]-from)+'</b></div>';
+      if(state==='run'&&i===ends.length)return '<div class="cur"><small>'+n+'</small><b>'+fmt(now-from)+'</b></div>';
+      return '<div class="pend"><small>'+n+'</small><b>—</b></div>';
+    }).join('');
+  }
+  function drawBoard(){
+    const M=window.MTR, runs=(M&&M.runs)||[], me=M&&M.uid;
+    let rows;
+    if(tab==='best'){
+      const best={};for(const r of runs){if(!best[r.uid]||r.total<best[r.uid].total)best[r.uid]=r}
+      const cnt={};for(const r of runs)cnt[r.uid]=(cnt[r.uid]||0)+1;
+      rows=Object.values(best).sort((a,b)=>a.total-b.total).slice(0,20).map(r=>
+        '<li class="'+(r.uid===me?'me':'')+'"><div class="r"><span>'+esc(r.name)+'</span><span>'+fmt(r.total)+'</span></div><small>'+cnt[r.uid]+' cəhd · ən yaxşı '+esc(when(r.at))+'</small></li>');
+    }else{
+      rows=runs.filter(r=>r.uid===me).slice(0,15).map(r=>
+        '<li><div class="r"><span>'+esc(when(r.at))+'</span><span>'+fmt(r.total)+'</span></div><small>'+r.laps.map(fmt).join(' · ')+(r.errors?' · '+r.errors+' səhv':'')+'</small></li>');
+    }
+    el('swList').innerHTML=rows.length?rows.join(''):'<li class="sw-empty">Hələ nəticə yoxdur</li>';
+  }
+  window.addEventListener('mtr-runs',drawBoard);
+  window.addEventListener('mtr-user',e=>{el('swUser').textContent=e.detail||'Məşq'});
+
+  function start(){if(state!=='idle'||!el('gate').hidden)return;state='run';t0=performance.now();box.classList.add('run');hint('Gedir…')}
+  async function send(){
+    el('swRetry').classList.remove('on');hint('Saxlanılır…');
+    try{await window.MTR.save(pending);hint('Saxlanıldı ✓','good');el('swLb').classList.add('on');drawBoard()}
+    catch(e){hint('Saxlanılmadı','bad');el('swRetry').classList.add('on')}
+  }
+  function finish(){
+    if(state!=='run')return;
+    total=performance.now()-t0;state='done';box.classList.remove('run');box.classList.add('done');
+    el('swTm').textContent=fmt(total);drawLaps(total);
+    const laps=[0,1,2,3].map(i=>Math.round((i<3?marks[i]:total)-(i?marks[i-1]:0)));
+    pending={total:Math.round(total),laps,errors:errs,project:String(el('p').value||'').slice(0,80)};
+    send();
+  }
+  const onFirst=e=>{if(!box.contains(e.target))start()};
+  document.addEventListener('pointerdown',onFirst,true);
+  document.addEventListener('keydown',onFirst,true);
+  setInterval(()=>{
+    const r=curRound();
+    if(state==='run'&&r>lastRound)marks.push(performance.now()-t0);
+    lastRound=r;
+    if(state==='run'){const now=performance.now()-t0;el('swTm').textContent=fmt(now);drawLaps(now)}
+  },50);
+  const finObs=new MutationObserver(()=>{if(el('rs').querySelector('.res'))finish()});
+  finObs.observe(el('rs'),{childList:true,subtree:true});
+  const errObs=new MutationObserver(()=>{if(state==='run'&&el('msg').textContent.trim()){errs++;el('swErr').textContent=errs}});
+  errObs.observe(el('msg'),{childList:true,characterData:true,subtree:true});
+
+  el('swRetry').onclick=send;
+  el('swRe').onclick=()=>{if(state==='done'&&el('swRetry').classList.contains('on')&&!confirm('Nəticə saxlanılmayıb. Yenə də yenidən başlayaq?'))return;location.reload()};
+  el('swTop').onclick=()=>{el('swLb').classList.toggle('on');drawBoard()};
+  el('tBest').onclick=()=>{tab='best';el('tBest').classList.add('on');el('tMine').classList.remove('on');drawBoard()};
+  el('tMine').onclick=()=>{tab='mine';el('tMine').classList.add('on');el('tBest').classList.remove('on');drawBoard()};
+  drawLaps(0);drawBoard();
+})();
+</script>
+
+<script type="module">
+/* ---------- Firebase: giriş, təsdiq, nəticələr ---------- */
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInAnonymously } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, addDoc, collection, onSnapshot, query, orderBy, limit, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const M={uid:null,name:'',runs:[],save:null};
+let unUser=null, unRuns=null;
+
+function watchRuns(){
+  if(unRuns)return;
+  unRuns=onSnapshot(query(collection(db,'runs'),orderBy('at','desc'),limit(500)),snap=>{
+    M.runs=snap.docs.map(d=>{const x=d.data({serverTimestamps:'estimate'});
+      return {uid:String(x.uid||''),name:String(x.name||''),total:+x.total||0,laps:Array.isArray(x.laps)?x.laps.map(Number):[],errors:+x.errors||0,at:x.at&&x.at.toDate?x.at.toDate():null}});
+    window.dispatchEvent(new Event('mtr-runs'));
+  },()=>{});
+}
+M.save=r=>addDoc(collection(db,'runs'),{uid:M.uid,name:M.name,total:r.total,laps:r.laps,errors:r.errors,project:r.project,at:serverTimestamp()});
+window.MTR=M;
+
+onAuthStateChanged(auth,u=>{
+  if(!u){signInAnonymously(auth).catch(e=>GATE.error('Anonim giriş alınmadı ('+(e.code||'xəta')+').'));return}
+  M.uid=u.uid;
+  if(unUser)unUser();
+  unUser=onSnapshot(doc(db,'users',u.uid),s=>{
+    if(!s.exists()){GATE.register((name,phone)=>setDoc(doc(db,'users',u.uid),{name,phone,status:'pending',createdAt:serverTimestamp()}));return}
+    const d=s.data();M.name=String(d.name||'');
+    window.dispatchEvent(new CustomEvent('mtr-user',{detail:M.name}));
+    if(d.status==='approved'){GATE.open();watchRuns()}
+    else if(d.status==='blocked')GATE.blocked();
+    else GATE.pending(M.name);
+  },e=>GATE.error('Məlumat oxunmadı ('+(e.code||'xəta')+').'));
+});
+</script>
+</body>
+</html>
